@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cost Calculation and Analysis</title>
+    <style>
+        :root {
+            --bg-color: #fbfaf8;
+            --card-bg: #ffffff;
+            --text-primary: #2d3134;
+            --text-secondary: #545b61;
+            --accent-color: #2c5282;
+            --accent-light: #ebf4ff;
+            --border-color: #e2e8f0;
+            --quote-bg: #f7f9fc;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.75;
+            font-size: 17px;
+            margin: 0;
+            padding: 2rem 1rem;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 3rem 3.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .chapter-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent-color);
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 2.25rem;
+            margin: 0;
+            color: #1a202c;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-top: 2.75rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h3 {
+            font-size: 1.18rem;
+            color: #1a202c;
+            margin-top: 1.85rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 1.25rem;
+        }
+
+        ul, ol {
+            margin-top: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.75rem;
+        }
+
+        li strong {
+            color: #1a202c;
+        }
+
+        blockquote {
+            background-color: var(--quote-bg);
+            border-left: 4px solid var(--accent-color);
+            margin: 1.5rem 0;
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .concept-box {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .concept-box h4 {
+            margin-top: 0;
+            margin-bottom: 0.6rem;
+            color: var(--accent-color);
+            font-size: 1.05rem;
+        }
+
+        .concept-box p:last-child,
+        .concept-box ul:last-child {
+            margin-bottom: 0;
+        }
+
+        .formula-box {
+            background-color: var(--accent-light);
+            border: 1px solid #bee3f8;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 0 8px 8px 0;
+            padding: 1rem 1.35rem;
+            margin: 1.25rem 0;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 0.96rem;
+            color: #1a365d;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.96rem;
+            background-color: #ffffff;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 0.85rem 1rem;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: #1a202c;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #fafbfc;
+        }
+
+        table ul {
+            margin: 0;
+            padding-left: 1.25rem;
+        }
+
+        table li {
+            margin-bottom: 0.35rem;
+        }
+
+        table li:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem 0.5rem;
+                font-size: 16px;
+            }
+            .container {
+                padding: 1.75rem 1.5rem;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            table {
+                font-size: 0.9rem;
+            }
+            th, td {
+                padding: 0.65rem 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <header>
+            <span class="chapter-label">Financial Management &amp; Accounting</span>
+            <h1>COST CALCULATION AND ANALYSIS</h1>
+        </header>
+
+        <section>
+            <h2>1) Definition</h2>
+            <p>
+                A <strong>cost</strong> is an accumulation of expenses (charges). For any given product or service, a company must determine its <strong>cost price</strong> (full cost / <em>coût de revient</em>).
+            </p>
+            <blockquote>
+                "The cost price of a product or service represents everything that the product or service has cost in the state in which it reaches its final stage. In other words, it is the sum of all expenses incurred in producing and selling the product or service, from the purchase of raw materials through to its delivery to the customer."
+            </blockquote>
+
+            <div class="formula-box">
+                Cost Price (Coût de revient) = Purchasing Cost + Manufacturing Cost + Distribution Cost
+            </div>
+
+            <ul>
+                <li><strong>Purchasing Cost:</strong> Comprises the purchase price and acquisition expenses (transportation, storage, etc.).</li>
+                <li><strong>Manufacturing Cost:</strong> Comprises direct labor expenses, energy costs, and equipment depreciation.</li>
+                <li><strong>Distribution Cost:</strong> Comprises selling expenses, sales promotion, market prospecting, sales personnel costs, etc.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>2) Cost Analysis</h2>
+            <p>
+                Cost analysis is based on the fundamental distinction between <strong>fixed costs</strong> and <strong>variable costs</strong>:
+            </p>
+
+            <div class="formula-box">
+                Total Cost = Variable Costs + Fixed Costs
+            </div>
+
+            <ul>
+                <li>
+                    <strong>Fixed Costs (FC):</strong> Do not depend on the volume of activity and therefore remain at the same total level regardless of output volume (property or rental taxes, insurance premiums, rent, permanent staff salaries, certain administrative overheads, specific taxes, depreciation, and financing interest). However, <em>unit fixed costs</em> decrease as the number of units produced increases—a phenomenon known as <strong>economies of scale</strong>.
+                </li>
+                <li>
+                    <strong>Variable Costs (VC):</strong> Fluctuate according to the volume of activity to the point of being directly proportional to output (raw materials, consumables, production labor, miscellaneous production expenses, energy consumption, indirect taxes, a portion of transport and administrative costs, selling expenses, and operating financial charges).
+                </li>
+            </ul>
+
+            <p>
+                The <strong>Contribution Margin</strong> (Margin on Variable Costs, <em>M/CV</em>) is defined as the difference between sales revenue (turnover) and the variable costs implicitly generated by that revenue:
+            </p>
+
+            <div class="formula-box">
+                Contribution Margin (M/CV) = Sales Revenue (CA) &minus; Variable Costs (CV)
+            </div>
+        </section>
+
+        <section>
+            <h2>3) Cost–Volume–Profit (CVP) Analysis: Break-Even Point and Break-Even Date</h2>
+            <p>
+                <strong>Cost–Volume–Profit (CVP) analysis</strong> examines the relationship between costs, activity volumes, and the profit (or loss) generated at each level of activity. Its objective is to determine the minimum volume of activity at which operations become profitable. This minimum threshold is called the <strong>Break-Even Point</strong> (<em>Seuil de Rentabilité</em>, or <em>SR</em>).
+            </p>
+            <blockquote>
+                "The break-even point is defined as the level of sales revenue at which the company covers all of its expenses without generating either a loss or a profit."
+            </blockquote>
+
+            <div class="formula-box">
+                SR (or CA*) = Total Cost = CV + FC &nbsp;&hArr;&nbsp; Net Profit = 0 &nbsp;&hArr;&nbsp; M/CV = FC
+            </div>
+
+            <p>
+                Where <strong>SR</strong> (or <strong>CA*</strong>) denotes the <em>break-even point in value</em> (critical sales revenue). If we let <strong>T</strong> represent the <em>contribution margin ratio</em>—the ratio between the contribution margin and sales revenue (<code>T = (M/CV) / CA</code>)—we can write:
+            </p>
+
+            <div class="formula-box">
+                SR (or CA*) = FC / T
+            </div>
+
+            <p>
+                To calculate the <strong>break-even point in volume (Q*)</strong>—the critical quantity of units required to ensure minimum profitability—let <strong>p</strong> be the unit selling price and <strong>v</strong> be the unit variable cost:
+            </p>
+
+            <div class="formula-box">
+                Q* = FC / (p &minus; v)
+            </div>
+
+            <h3>The Break-Even Date (<em>Point Mort</em>)</h3>
+            <p>
+                The <strong>break-even date</strong> (<em>point mort</em>) is the calendar date on which the break-even point is reached. To determine this date, one must know whether the company's business activity is regular or irregular throughout the year:
+            </p>
+            <ul>
+                <li>
+                    <strong>Regular Activity:</strong> Average sales revenue remains constant throughout the year. In this case, it is straightforward to calculate proportionally the exact date on which the break-even point is achieved.
+                </li>
+                <li>
+                    <strong>Irregular Activity:</strong> Sales revenue fluctuates over the course of the year. Here, one must identify the date on which cumulative sales revenue equals the critical sales revenue (<em>CA*</em>), which requires a projected sales budget across the entire fiscal year.
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>4) Practical Application</h2>
+
+            <div class="concept-box">
+                <h4>Problem Statement</h4>
+                <p>
+                    A company sold <strong>200,000 units</strong>. The unit selling price is <strong>26 D</strong>, the unit variable production cost is <strong>16.12 D</strong>, and the variable distribution cost equals <strong>5% of sales revenue</strong>. Total fixed costs amount to <strong>1,287,000 D</strong>.
+                </p>
+                <ol>
+                    <li>Calculate the Break-Even Point (SR) in both value and quantity.</li>
+                    <li>Determine the break-even date (<em>point mort</em>) under the following two scenarios:
+                        <ul>
+                            <li>Sales are regular throughout the year.</li>
+                            <li>The 200,000 units sold are distributed as follows: 10,000 units per month through the end of April, then 17,000 units per month through the end of September, and finally 25,000 units per month through the end of December.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <h3>Solution</h3>
+
+            <p><strong>1. Break-Even Point in Value (SR) and Quantity (Q*):</strong></p>
+            <div class="formula-box">
+                Contribution Margin Ratio (T) = (M/CV) / CA = [(p &minus; v) &times; Q] / (p &times; Q) = (p &minus; v) / p<br>
+                Unit Variable Cost (v) = 16.12 + (5% &times; 26) = 16.12 + 1.30 = 17.42 D<br>
+                T = [26 &minus; 17.42] / 26 = 8.58 / 26 = <strong>33%</strong> (0.33)<br><br>
+                Break-Even Point in Value (SR / CA*) = FC / T = 1,287,000 / 0.33 = <strong>3,900,000 D</strong><br><br>
+                Break-Even Point in Quantity (Q*) = 3,900,000 / 26 = <strong>150,000 units</strong><br>
+                <em>(Alternatively: Q* = FC / (p &minus; v) = 1,287,000 / (26 &minus; 17.42) = 1,287,000 / 8.58 = <strong>150,000 units</strong>)</em>
+            </div>
+
+            <p><strong>2. Break-Even Date (<em>Point Mort</em>):</strong></p>
+            <ul>
+                <li>
+                    <strong>Scenario A – Regular Activity:</strong><br>
+                    <code>(150,000 &times; 12 months) / 200,000 = 9 months</code> &rarr; The break-even point is reached at the <strong>end of September</strong>.
+                </li>
+                <li>
+                    <strong>Scenario B – Irregular Activity:</strong><br>
+                    Tracking cumulative unit sales month by month (with the break-even threshold at <strong>150,000 units</strong>):
+                </li>
+            </ul>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Monthly Sales (Units)</th>
+                        <th>Cumulative Sales (Units)</th>
+                        <th>Status / Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Month 1 (January)</td>
+                        <td>10,000</td>
+                        <td>10,000</td>
+                        <td>&mdash;</td>
+                    </tr>
+                    <tr>
+                        <td>Month 2 (February)</td>
+                        <td>10,000</td>
+                        <td>20,000</td>
+                        <td>&mdash;</td>
+                    </tr>
+                    <tr>
+                        <td>Month 3 (March)</td>
+                        <td>10,000</td>
+                        <td>30,000</td>
+                        <td>&mdash;</td>
+                    </tr>
+                    <tr>
+                        <td>Month 4 (April)</td>
+                        <td>10,000</td>
+                        <td>40,000</td>
+                        <td>&mdash;</td>
+                    </tr>
+                    <tr>
+                        <td>Month 5 (May)</td>
+                        <td>17,000</td>
+                        <td>57,000</td>
+                        <td>&mdash;</td>
+                    </tr>
+                    <tr>
+                        <td>Month 6 (June)</td>
+                        <td>17,000</td>
+                        <td>74,000</td>
+                        <td>&mdash;</td>
+                    </tr>
+                    <tr>
+                        <td>Month 7 (July)</td>
+                        <td>17,000</td>
+                        <td>91,000</td>
+                        <td>&mdash;</td>
+                    </tr>
+                    <tr>
+                        <td>Month 8 (August)</td>
+                        <td>17,000</td>
+                        <td>108,000</td>
+                        <td>&mdash;</td>
+                    </tr>
+                    <tr>
+                        <td>Month 9 (September)</td>
+                        <td>17,000</td>
+                        <td>125,000</td>
+                        <td>&mdash;</td>
+                    </tr>
+                    <tr style="background-color: #ebf4ff; font-weight: 600;">
+                        <td>Month 10 (October)</td>
+                        <td>25,000</td>
+                        <td>150,000</td>
+                        <td>Break-Even Point Reached (End of October)</td>
+                    </tr>
+                    <tr>
+                        <td>Month 11 (November)</td>
+                        <td>25,000</td>
+                        <td>175,000</td>
+                        <td><em>(Note: printed as 750,000 in source typo)</em></td>
+                    </tr>
+                    <tr>
+                        <td>Month 12 (December)</td>
+                        <td>25,000</td>
+                        <td>200,000</td>
+                        <td>Total Annual Volume</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>
